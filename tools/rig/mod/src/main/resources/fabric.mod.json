@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "id": "ts-rig", "version": "1.0", "name": "Two Strangers test rig", "description": "Test only. Never shipped.",
+  "environment": "client", "entrypoints": { "client": ["twostrangers.rig.Rig"] },
+  "depends": { "minecraft": ">=26.3-", "fabric-api": "*" } }

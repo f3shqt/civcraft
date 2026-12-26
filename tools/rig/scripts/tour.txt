@@ -1,0 +1,21 @@
+# a young world: whole map, town from above, street at eye level, the ordinary game view
+world new twostrangers:two_strangers 7
+cmd strangers skip 160
+wait 15
+find
+view tx tz 70 200 40
+settle 25
+shot town
+view tx tz 24 160 25
+settle 20
+shot close
+close
+hud off
+above tx+14 tz+14 6 135 15
+settle 25
+shot street
+column tx tz
+cmd strangers hour 21
+wait 3
+shot night
+status

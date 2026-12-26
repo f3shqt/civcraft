@@ -1,0 +1,5 @@
+import net.minecraft.core.registries.BuiltInRegistries; import net.minecraft.world.level.block.*; import net.minecraft.world.level.block.state.properties.*;
+public class Dump { public static void main(String[] a) throws Exception { net.minecraft.SharedConstants.tryDetectVersion(); net.minecraft.server.Bootstrap.bootStrap(); var o=new StringBuilder("{"); boolean f=true;
+ for (Block b: BuiltInRegistries.BLOCK) { o.append(f?"":",\n"); f=false; o.append('"').append(BuiltInRegistries.BLOCK.getKey(b).getPath()).append("\":{"); boolean g=true; for (Property<?> p: b.getStateDefinition().getProperties()) { o.append(g?"":",").append('"').append(p.getName()).append("\":["); g=false; boolean h=true; for (Object v: p.getPossibleValues()) { o.append(h?"":",").append('"').append(nm(p,v)).append('"'); h=false; } o.append("]"); } o.append("}"); }
+ o.append("}"); java.nio.file.Files.writeString(java.nio.file.Path.of(a[0]), o); System.exit(0); }
+ @SuppressWarnings({"unchecked","rawtypes"}) static String nm(Property p, Object v) { return p.getName((Comparable) v); } }

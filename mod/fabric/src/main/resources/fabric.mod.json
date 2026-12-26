@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "twostrangers",
+	"version": "${version}",
+	"name": "Two Strangers",
+	"description": "A civilisation that begins with two strangers and runs itself. You watch.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"twostrangers.TwoStrangers"
+		],
+		"client": [
+			"twostrangers.client.TwoStrangersClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"twostrangers.mixins.json",
+		{ "config": "twostrangers.client.mixins.json", "environment": "client" }
+	]
+}

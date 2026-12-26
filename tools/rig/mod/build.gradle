@@ -1,0 +1,17 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.20.2' }
+version = '1.0'
+base { archivesName = 'ts-rig' }
+dependencies {
+  minecraft "com.mojang:minecraft:${minecraft_version}"
+  implementation "net.fabricmc:fabric-loader:${loader_version}"
+  implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+// what run.sh needs to start the game itself, without Gradle sitting in memory beside it
+tasks.register('rigFiles') {
+  dependsOn 'jar', 'downloadAssets'
+  def cp = sourceSets.main.compileClasspath + configurations.runtimeClasspath
+  def out = layout.buildDirectory.file('classpath.txt')
+  inputs.files(cp); outputs.file(out)
+  doLast { out.get().asFile.text = cp.files.unique().join(File.pathSeparator) }
+}

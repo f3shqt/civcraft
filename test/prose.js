@@ -1,0 +1,31 @@
+// Reads the history aloud: plays 6 worlds of 480 years with every rule plug-in and prints each distinct kind of sentence, with the file and line that wrote it,
+// how often it came, and what looks wrong with it. Run: tools/heavy.sh node test/prose.js [worlds] [years] [first seed]   (--bad only the suspicious ones, --json for a file)
+const path = require('path'), fs = require('fs'), dir = path.join(__dirname, '../src/rules'), Sim = require(path.join(dir, 'sim.js'));
+for (const f of fs.readdirSync(dir)) if (f.endsWith('.js') && f !== 'sim.js') try { require(path.join(dir, f)); } catch (e) { console.log('could not load', f, e.message); }
+const args = process.argv.slice(2), num = args.filter(a => /^\d+$/.test(a)).map(Number), worlds = num[0] || 6, years = num[1] || 480, seed0 = num[2] || 5000, onlyBad = args.includes('--bad');
+Error.stackTraceLimit = 14;
+const pats = new Map(), esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), FILES = {};
+const line = (f, l) => (FILES[f] = FILES[f] || fs.readFileSync(f, 'utf8').split('\n'))[l - 1] || '';
+function where() { // the first caller that is not the core's own log()
+  for (const q of new Error().stack.split('\n').slice(2)) { const m = /at (?:(\S+) )?.*?\(?(\/[^():]+):(\d+):\d+\)?$/.exec(q); if (!m || !m[2].startsWith(dir)) continue; const f = path.basename(m[2]); if (f === 'sim.js' && /^(log|emit|Object\.log|hook)$/.test((m[1] || '').replace(/^.*\./, ''))) continue; return f + ':' + m[3]; } return '?'; }
+function names(S, e) { // [name, stand-in], longest first (a person first, then a town, when two share a name)
+  const a = [], add = (n, w) => { if (n && n.length > 1) a.push([n, w]); };
+  for (const p of e.P || []) add(Sim.name(p), '<person>'); for (const t of Object.values(S.towns)) add(t.n, '<town>'); for (const c of Object.values(S.clans)) add(c.n, '<clan>'); for (const f of Object.values(S.faiths)) { add(f.n, '<belief>'); add((f.n || '').replace(/^The /, 'the '), '<belief>'); }
+  for (const i of S.items || []) if (e.t.includes(i.name)) add(i.name, '<item>'); for (const f of Object.values(S.families && S.families.names || {})) if (e.t.includes(f.n)) add(f.n, '<family>');
+  for (const p of S.people) if (e.t.includes(p.n)) add(p.n, '<person>'); for (const d of Object.values(S.dead)) if (d && d.n && e.t.includes(d.n)) add(d.n, '<person>'); return a.filter(x => e.t.includes(x[0])).sort((x, y) => y[0].length - x[0].length); }
+const RULES = [ // [what is wrong, test on the raw sentence, test on the pattern]
+  ['broken value', t => /undefined|\bnull\b|NaN|\[object|\$\{|Infinity/.test(t)], ['long dash', t => /[\u2014\u2013]/.test(t)], ['doubled word', t => /\b(\w+) \1\b/i.test(t.replace(/\b(had had|that that)\b/g, ''))], ['one of many', t => /(^|[^\d,.])1 (years|people|others|houses|towns|votes|children|winters|times|days|days'|families|months|generations|places|tiles|pieces|carts|loads|blocks|men|women)\b/.test(t)],
+  ['a / an', t => /\ba (?=[aeio])(?!one\b|once\b|eu)\w/i.test(t.replace(/\bA (?=[A-Z])/g, '')) || /\ban (?=[bcdfgjklmnpqrstvwxyz])(?!hour|hono|heir)\w/i.test(t)], ['small letter after a full stop', t => /[.!?] [a-z]/.test(t.replace(/\.\.\. [a-z]/g, ''))], ['starts small', t => /^[a-z]/.test(t)], ['no full stop', t => !/[.!?"'\u2019)]$/.test(t)], ['double stop or space', t => /\.\.(?!\.)|,,|  | [,.]|\?\.|!\./.test(t.replace(/\.\.\./g, ''))],
+  ['American spelling', (t, p) => /\b(color|gray|honor|neighbor|favorite|center|traveler|realize|organize|recognize|plow|jewelry|gotten)\w*\b/i.test(p)], ['very long', t => t.length > 260], ['a decimal', t => /\d\.\d/.test(t)], ['the The', t => /\b[Tt]he [Tt]he\b/.test(t)], ['named twice', (t, p) => (p.match(/<town>/g) || []).length > 3], ['same name on both sides', (t, p, e) => e.N.some(([n]) => new RegExp('\\b' + esc(n) + "\\b (and|married|of|met|to) \\b" + esc(n) + '\\b').test(t))]];
+let S, wn = 0, total = 0; const perWorld = []; const crash = [];
+Sim.on((ty, e) => { if (ty !== 'event' || !e || !e.t) return; total++; const src = where(), N = names(S || Sim.S(), e); let p = e.t; for (const [n, w] of N) p = p.replace(new RegExp('(?<![\\w<])' + esc(n) + '(?![\\w>])', 'g'), w); p = p.replace(/<person> <family>/g, '<person>').replace(/<town>(?:, <town>)+/g, '<town>, <town>').replace(/\b\d+(?:st|nd|rd|th)\b/g, '#th').replace(/\d[\d,.]*\d|\d/g, '#');
+  const key = src + '|' + p; let q = pats.get(key); if (!q) { q = { src, p, n: 0, w: new Set(), eg: e.t, k: e.k, ty: e.ty, i: e.i, bad: {}, last: -99, close: 0 }; pats.set(key, q); } q.n++; q.w.add(wn); if (q.lw === wn && Sim.year() - q.last < 3) q.close++; q.last = Sim.year(); q.lw = wn;
+  for (const [n, f] of RULES) if (f(e.t, p, { ...e, N })) q.bad[n] = q.bad[n] || e.t; if (e.w && /undefined|NaN|\[object|\u2014|\d\.\d{2}/.test(e.w)) q.bad['bad reason'] = e.w; });
+for (wn = 0; wn < worlds; wn++) { const n0 = total; try { S = null; S = Sim.create(seed0 + wn * 7919); for (let m = 0; m < years * 12; m++) Sim.step(); } catch (e) { crash.push(`world ${wn} year ${Sim.year()}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); } perWorld.push(total - n0); }
+const L = [...pats.values()].sort((a, b) => a.src.localeCompare(b.src, 'en', { numeric: true }) || b.n - a.n), often = q => q.n / worlds;
+// wordings that make the world sound like a stuck record: the same sentence, near-identical, many times in one world
+for (const q of L) if (often(q) > 24) q.bad['too often'] = `${Math.round(often(q))} times a world`;
+if (args.includes('--json')) fs.writeFileSync(path.join(__dirname, '../out/prose.json'), JSON.stringify(L.map(q => ({ ...q, w: q.w.size })), null, 1));
+let cur = ''; for (const q of L) { const b = Object.keys(q.bad); if (onlyBad && !b.length) continue; if (q.src !== cur) console.log('\n' + (cur = q.src)); console.log(`  ${String(q.n).padStart(4)}x i${q.i} ${q.ty}: ${q.p}`); for (const k of b) console.log(`        ${k.toUpperCase()}: ${q.bad[k]}`); }
+console.log(`\n${worlds} worlds of ${years} years, ${total} sentences (${perWorld.join(' ')}), ${pats.size} patterns, ${L.filter(q => Object.keys(q.bad).length).length} suspicious, ${L.filter(q => q.n === 1).length} seen once`); for (const c of crash) console.log('CRASH', c);
+const hard = L.filter(q => Object.keys(q.bad).some(k => /broken|dash|doubled|a \/ an|one of|the The|bad reason/.test(k))).length; process.exitCode = hard || crash.length ? 1 : 0;

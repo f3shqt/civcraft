@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound test</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;margin:0 auto;max-width:760px;padding:16px;background:#f2ead6;color:#2d2418}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:22px 0 6px}
+button{font:inherit;min-height:44px;padding:0 13px;margin:0 6px 6px 0;border:2px solid #6b4f2e;border-radius:4px;background:#fffaf0;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#6b4f2e;color:#fff}
+label{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;min-height:40px}input{width:100%;accent-color:#6b4f2e}canvas{width:100%;height:150px;background:#111;border-radius:4px}#now{min-height:24px;font-weight:600}
+</style></head><body>
+<h1>Sound test</h1><p>Nothing plays until you tap the first button.</p>
+<button id="go" aria-pressed="false">Turn sound on</button><p id="now">Sound is off.</p><canvas id="c" width="720" height="150" aria-label="Spectrogram of what is playing"></canvas>
+<h2>Volumes</h2><div id="vol"></div>
+<h2>Places</h2><div id="places"></div>
+<h2>When and how close</h2><div id="when"></div>
+<h2>Things that happen</h2><div id="ev"></div>
+<h2>Clans in this world</h2><div id="clans"></div>
+<h2>Single sounds</h2><div id="one"></div>
+<script src="../rules/sim.js"></script><script src="../rules/places.js"></script><script src="../rules/gods.js"></script><script src="../rules/families.js"></script><script src="../rules/society.js"></script><script src="sound.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), at = { zoom: .9, season: 0, hour: 10, rain: 0, center: null };
+Sim.create(1234); for (let m = 0; m < 260 * 12; m++) Sim.step(); const S = Sim.S(), W = 96, ter = Sim.ter();
+const btn = (box, text, f) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => f(b); $(box).append(b); return b; };
+const go = i => { at.center = { x: (i % W + .5) * 16, z: ((i / W | 0) + .5) * 16 }; }, bl = k => +(Object.keys(S.bl).find(i => S.bl[i].k === k && !S.bl[i].ruin) || 0), best = f => { let b = 0, v = -1; for (let i = 0; i < 9216; i++) { const x = i % W, y = i / W | 0; if (x < 4 || y < 4 || x > 91 || y > 91) continue; let n = 0; for (let q = -3; q <= 3; q++) for (let p = -3; p <= 3; p++) n += f(i + p + q * W) ? 1 : 0; if (n > v) { v = n; b = i; } } return b; };
+const spots = { Town: bl('well'), Market: bl('market'), Forge: bl('forge'), Farm: bl('farm'), Forest: best(i => ter.tree[i] && !S.bl[i]), River: best(i => ter.type[i] === 7), Beach: best(i => ter.type[i] === 1), 'Open sea': best(i => ter.type[i] === 0), Snow: best(i => ter.type[i] === 6) };
+for (const k in spots) btn('places', k, () => go(spots[k])); go(spots.Town);
+for (const k of ['master', 'ambience', 'music']) { const l = document.createElement('label'); l.innerHTML = `<span>${k[0].toUpperCase() + k.slice(1)}</span><input type="range" min="0" max="1" step=".01"><b></b>`; const [, i, b] = l.children; i.value = Sound.get(k); b.textContent = Math.round(i.value * 100); i.oninput = () => { Sound.set(k, +i.value); b.textContent = Math.round(i.value * 100); }; $('vol').append(l); }
+for (const [k, n, a, z, s, f] of [['zoom', 'Closeness', 0, 1, .01, v => (+v).toFixed(2)], ['season', 'Season', 0, 3.99, .01, v => ['Spr', 'Sum', 'Aut', 'Win'][v | 0]], ['hour', 'Hour', 0, 23.9, .1, v => (v | 0) + ':00'], ['rain', 'Rain', 0, 1, .01, v => (+v).toFixed(2)]]) { const l = document.createElement('label'); l.innerHTML = `<span>${n}</span><input type="range" min="${a}" max="${z}" step="${s}"><b></b>`; const [, i, b] = l.children; i.value = at[k]; b.textContent = f(at[k]); i.oninput = () => { at[k] = +i.value; b.textContent = f(at[k]); }; $('when').append(l); }
+for (const [n, k] of [['Vote', 'vote'], ['Wedding', 'wedding'], ['Death', 'death'], ['Lightning', 'thunder']]) btn('ev', n, () => Sound.play(k)); btn('ev', 'Bad news (hush)', () => Sound.event({ ty: 'plague', i: 2, t: '', x: at.center.x / 16, z: at.center.z / 16 }));
+let clan = 0; for (const c of Object.values(S.clans)) { const T = Sound.theme(c.id), p = S.clans[c.from]; btn('clans', `${c.n}${p ? ' (from ' + p.n + ')' : ''}: ${T.words}`, () => { clan = c.id; }); }
+for (const n of Sound.shots) btn('one', n, () => Sound.play(n));
+let an = null, old = null; const g = $('c').getContext('2d');
+$('go').onclick = () => { const on = Sound.toggle(); $('go').textContent = on ? 'Turn sound off' : 'Turn sound on'; $('go').setAttribute('aria-pressed', on); };
+setInterval(() => { Sound.update({ ...at, clan: clan || undefined }); $('now').textContent = Sound.info(); }, 250);
+const draw = () => { requestAnimationFrame(draw); if (!an && Sound.context()) an = Sound.listen(); if (!an || !Sound.on()) return; old = old || new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(old); g.drawImage($('c'), -1, 0); for (let y = 0; y < 150; y++) { const f = 60 * Math.pow(160, y / 150), v = old[Math.min(old.length - 1, f / (Sound.context().sampleRate / 2) * old.length | 0)]; g.fillStyle = `hsl(${270 - v} 80% ${v / 3.6}%)`; g.fillRect(719, 149 - y, 1, 1); } }; draw();
+}
+</script></body></html>

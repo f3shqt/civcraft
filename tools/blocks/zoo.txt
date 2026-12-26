@@ -1,0 +1,165 @@
+world new minecraft:flat 7
+cmd time set noon
+cmd gamerule random_tick_speed 0
+cmd tp @a 20 -40 20
+settle 20
+cmd fill -3 -61 -3 45 -61 13 minecraft:smooth_stone
+cmd setblock 0 -60 0 minecraft:oak_planks
+cmd setblock 2 -60 0 minecraft:spruce_planks
+cmd setblock 4 -60 0 minecraft:birch_planks
+cmd setblock 6 -60 0 minecraft:dark_oak_planks
+cmd setblock 8 -60 0 minecraft:acacia_planks
+cmd setblock 10 -60 0 minecraft:mangrove_planks
+cmd setblock 12 -60 0 minecraft:warped_planks
+cmd setblock 14 -60 0 minecraft:oak_log[axis=y]
+cmd setblock 16 -60 0 minecraft:spruce_log[axis=y]
+cmd setblock 18 -60 0 minecraft:birch_log[axis=y]
+cmd setblock 20 -60 0 minecraft:dark_oak_log[axis=y]
+cmd setblock 22 -60 0 minecraft:acacia_log[axis=y]
+cmd setblock 24 -60 0 minecraft:bamboo_mosaic
+cmd setblock 26 -60 0 minecraft:cinnabar_bricks
+cmd setblock 28 -60 0 minecraft:deepslate_tiles
+cmd setblock 30 -60 0 minecraft:spruce_planks
+cmd setblock 32 -60 0 minecraft:moss_block
+cmd setblock 34 -60 0 minecraft:cobblestone
+cmd setblock 36 -60 0 minecraft:mossy_cobblestone
+cmd setblock 38 -60 0 minecraft:stone
+cmd setblock 40 -60 0 minecraft:stone
+cmd setblock 42 -60 0 minecraft:stone_bricks
+cmd setblock 0 -60 2 minecraft:bricks
+cmd setblock 2 -60 2 minecraft:mud_bricks
+cmd setblock 4 -60 2 minecraft:smooth_quartz
+cmd setblock 6 -60 2 minecraft:yellow_terracotta
+cmd setblock 8 -60 2 minecraft:white_terracotta
+cmd setblock 10 -60 2 minecraft:sandstone
+cmd setblock 12 -60 2 minecraft:smooth_sandstone
+cmd setblock 14 -60 2 minecraft:hay_block[axis=y]
+cmd setblock 16 -60 2 minecraft:barrel[facing=up,open=false]
+cmd setblock 18 -60 2 minecraft:bookshelf
+cmd setblock 20 -60 2 minecraft:furnace[facing=south,lit=true]
+cmd setblock 22 -60 2 minecraft:crafting_table
+cmd setblock 24 -60 2 minecraft:quartz_block
+cmd setblock 26 -60 2 minecraft:quartz_pillar[axis=y]
+cmd setblock 28 -60 2 minecraft:glowstone
+cmd setblock 30 -60 2 minecraft:sea_lantern
+cmd setblock 32 -60 2 minecraft:gold_block
+cmd setblock 34 -60 2 minecraft:iron_block
+cmd setblock 36 -60 2 minecraft:waxed_copper_block
+cmd setblock 38 -60 2 minecraft:waxed_weathered_copper
+cmd setblock 40 -60 2 minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]
+cmd setblock 42 -60 2 minecraft:spruce_leaves[distance=1,persistent=true,waterlogged=false]
+cmd setblock 0 -60 4 minecraft:birch_leaves[distance=1,persistent=true,waterlogged=false]
+cmd setblock 2 -60 4 minecraft:cherry_leaves[distance=1,persistent=true,waterlogged=false]
+cmd setblock 4 -60 4 minecraft:orange_poplar_leaves[distance=1,persistent=true,waterlogged=false]
+cmd setblock 6 -60 4 minecraft:grass_block[snowy=false]
+cmd setblock 8 -60 4 minecraft:dirt_path
+cmd setblock 10 -60 4 minecraft:farmland[moisture=7]
+cmd setblock 12 -60 4 minecraft:gravel
+cmd setblock 14 -60 4 minecraft:sand
+cmd setblock 16 -60 4 minecraft:dirt
+cmd setblock 18 -60 4 minecraft:snow_block
+cmd setblock 20 -60 4 minecraft:red_concrete
+cmd setblock 22 -60 4 minecraft:pumpkin
+cmd setblock 24 -60 4 minecraft:red_wool
+cmd setblock 26 -60 4 minecraft:blue_wool
+cmd setblock 28 -60 4 minecraft:yellow_wool
+cmd setblock 30 -60 4 minecraft:white_wool
+cmd setblock 32 -60 4 minecraft:bamboo_mosaic_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 34 -60 4 minecraft:bamboo_mosaic_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]
+cmd setblock 36 -60 4 minecraft:bamboo_mosaic_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]
+cmd setblock 38 -60 4 minecraft:bamboo_mosaic_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+cmd setblock 40 -60 4 minecraft:bamboo_mosaic_slab[type=bottom,waterlogged=false]
+cmd setblock 42 -60 4 minecraft:cinnabar_brick_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 0 -60 6 minecraft:cinnabar_brick_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]
+cmd setblock 2 -60 6 minecraft:cinnabar_brick_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]
+cmd setblock 4 -60 6 minecraft:cinnabar_brick_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+cmd setblock 6 -60 6 minecraft:cinnabar_brick_slab[type=bottom,waterlogged=false]
+cmd setblock 8 -60 6 minecraft:smooth_quartz_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 10 -60 6 minecraft:smooth_quartz_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]
+cmd setblock 12 -60 6 minecraft:smooth_quartz_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]
+cmd setblock 14 -60 6 minecraft:smooth_quartz_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+cmd setblock 16 -60 6 minecraft:smooth_quartz_slab[type=bottom,waterlogged=false]
+cmd setblock 18 -60 6 minecraft:deepslate_tile_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 20 -60 6 minecraft:deepslate_tile_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]
+cmd setblock 22 -60 6 minecraft:deepslate_tile_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]
+cmd setblock 24 -60 6 minecraft:deepslate_tile_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+cmd setblock 26 -60 6 minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]
+cmd setblock 28 -60 6 minecraft:red_wool_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 30 -60 6 minecraft:red_wool_stairs[facing=east,half=bottom,shape=outer_right,waterlogged=false]
+cmd setblock 32 -60 6 minecraft:red_wool_stairs[facing=north,half=bottom,shape=inner_right,waterlogged=false]
+cmd setblock 34 -60 6 minecraft:red_wool_stairs[facing=south,half=top,shape=straight,waterlogged=false]
+cmd setblock 36 -60 6 minecraft:red_wool_slab[type=bottom,waterlogged=false]
+cmd setblock 38 -60 6 minecraft:oak_fence[east=false,north=false,south=false,west=false,waterlogged=false]
+cmd setblock 40 -60 6 minecraft:cobblestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]
+cmd setblock 42 -60 6 minecraft:glass_pane[east=true,north=false,south=false,west=true,waterlogged=false]
+cmd setblock 0 -60 8 minecraft:glass_pane[east=false,north=true,south=true,west=false,waterlogged=false]
+cmd setblock 2 -60 8 minecraft:spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]
+cmd setblock 4 -60 8 minecraft:iron_bars[east=true,north=false,south=false,west=true,waterlogged=false]
+cmd setblock 6 -60 8 minecraft:lantern[hanging=false,waterlogged=false]
+cmd setblock 8 -60 8 minecraft:candle[candles=3,lit=true,waterlogged=false]
+cmd setblock 10 -60 8 minecraft:chest[facing=south,type=single,waterlogged=false]
+cmd setblock 12 -60 8 minecraft:chest[facing=east,type=single,waterlogged=false]
+cmd setblock 14 -60 8 minecraft:anvil[facing=east]
+cmd setblock 16 -60 8 minecraft:cauldron
+cmd setblock 18 -60 8 minecraft:lectern[facing=south,has_book=false,powered=false]
+cmd setblock 20 -60 8 minecraft:bell[attachment=floor,facing=east,powered=false]
+cmd setblock 22 -60 8 minecraft:campfire[facing=south,lit=true,signal_fire=false,waterlogged=false]
+cmd setblock 24 -60 8 minecraft:red_wall_banner[facing=south]
+cmd setblock 26 -60 8 minecraft:ladder[facing=south,waterlogged=false]
+cmd setblock 28 -60 8 minecraft:oak_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]
+cmd setblock 30 -60 8 minecraft:red_bed[facing=south,occupied=false,part=head]
+cmd setblock 32 -60 8 minecraft:red_carpet
+cmd setblock 34 -60 8 minecraft:rail[shape=east_west,waterlogged=false]
+cmd setblock 36 -60 8 minecraft:rail[shape=south_east,waterlogged=false]
+cmd setblock 38 -60 8 minecraft:spruce_slab[type=top,waterlogged=false]
+cmd setblock 40 -60 8 minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+cmd setblock 42 -60 8 minecraft:oak_fence_gate[facing=south,in_wall=false,open=false,powered=false]
+cmd setblock 0 -60 10 minecraft:decorated_pot[cracked=false,facing=east,waterlogged=false]
+cmd setblock 2 -60 10 minecraft:potted_poppy
+cmd setblock 4 -60 10 minecraft:grindstone[face=floor,facing=south]
+cmd setblock 6 -61 10 minecraft:farmland[moisture=7]
+cmd setblock 6 -60 10 minecraft:wheat[age=7]
+cmd setblock 8 -61 10 minecraft:farmland[moisture=7]
+cmd setblock 8 -60 10 minecraft:wheat[age=3]
+cmd setblock 10 -61 10 minecraft:farmland[moisture=7]
+cmd setblock 10 -60 10 minecraft:carrots[age=7]
+cmd setblock 12 -61 10 minecraft:farmland[moisture=7]
+cmd setblock 12 -60 10 minecraft:beetroots[age=3]
+cmd setblock 14 -61 10 minecraft:grass_block
+cmd setblock 14 -60 10 minecraft:poppy
+cmd setblock 16 -61 10 minecraft:grass_block
+cmd setblock 16 -60 10 minecraft:dandelion
+cmd setblock 18 -61 10 minecraft:grass_block
+cmd setblock 18 -60 10 minecraft:cornflower
+cmd setblock 20 -61 10 minecraft:grass_block
+cmd setblock 20 -60 10 minecraft:short_grass
+cmd setblock 22 -61 10 minecraft:grass_block
+cmd setblock 22 -60 10 minecraft:fern
+cmd setblock 24 -61 10 minecraft:sand
+cmd setblock 24 -60 10 minecraft:sugar_cane[age=0]
+cmd setblock 26 -61 10 minecraft:grass_block
+cmd setblock 26 -60 10 minecraft:sweet_berry_bush[age=3]
+cmd setblock 28 -61 10 minecraft:grass_block
+cmd setblock 28 -60 10 minecraft:oak_sapling[stage=0]
+cmd setblock 30 -61 10 minecraft:grass_block
+cmd setblock 30 -60 10 minecraft:red_mushroom
+cmd setblock 32 -61 10 minecraft:grass_block
+cmd setblock 32 -60 10 minecraft:allium
+cmd setblock 34 -60 10 minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]
+cmd setblock 34 -59 10 minecraft:oak_door[facing=north,half=upper,hinge=left,open=false,powered=false]
+cmd setblock 36 -60 10 minecraft:mangrove_door[facing=north,half=lower,hinge=left,open=false,powered=false]
+cmd setblock 36 -59 10 minecraft:mangrove_door[facing=north,half=upper,hinge=left,open=false,powered=false]
+cmd setblock 38 -60 10 minecraft:warped_door[facing=north,half=lower,hinge=left,open=false,powered=false]
+cmd setblock 38 -59 10 minecraft:warped_door[facing=north,half=upper,hinge=left,open=false,powered=false]
+hud off
+settle 15
+look 21 -47 13 21 -60 3
+settle 10
+shot zoo1
+look 21 -47 22 21 -60 12
+settle 10
+shot zoo2
+look 13 -56 14 13 -60 9
+settle 10
+shot close
+status

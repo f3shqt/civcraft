@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "twostrangers-test",
+	"version": "1.0.0",
+	"name": "Two Strangers tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"twostrangers.test.PaintingTest"
+		]
+	}
+}

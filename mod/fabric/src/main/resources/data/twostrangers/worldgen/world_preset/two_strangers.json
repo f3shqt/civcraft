@@ -1,0 +1,13 @@
+{
+ "dimensions": {
+  "minecraft:overworld": {
+   "type": "twostrangers:land",
+   "generator": {
+    "type": "twostrangers:city",
+    "biome_source": {
+     "type": "twostrangers:land"
+    }
+   }
+  }
+ }
+}

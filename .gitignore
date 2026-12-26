@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+out/
+
+# Gradle & Minecraft dev outputs
+.gradle/
+build/
+run/
+**/build/
+**/.gradle/
+**/run/
+mod/out/
+mod/reference/
+mod/core/lib/*.jar
+
+# Scratch / internal logs
+spike/
+BOARD.md
+*.log
+hs_err_pid*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

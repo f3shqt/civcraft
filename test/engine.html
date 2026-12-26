@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Engine test</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;overflow:hidden;background:#b9dcea}#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none}</style></head><body><canvas id="v"></canvas>
+<script src="../src/view/three.min.js"></script>
+<script>for (const f of ['rules/sim','rules/places','rules/gods','rules/families','rules/society','rules/stock','rules/homes','rules/works','rules/walls','rules/trails','city/blocks','city/land','city/house','city/works','city/walls','city/life','city/city','view/engine']) document.write('<script src="../src/' + f + '.js"><\/script>');</script>
+<script>
+// ?save=url&loop=1&q=high : a bare page for the engine alone. window.boot() resolves when it has started.
+const Qs = new URLSearchParams(location.search);
+window.boot = (async () => { const s = Qs.get('save'); if (s) Sim.load(await (await fetch(s)).text()); else { Sim.create(+(Qs.get('seed') || 1001)); for (let k = 0; k < 12 * (+(Qs.get('years') || 60)); k++) Sim.step(); } City.attach(Sim); if (Qs.get('q')) Engine.quality(Qs.get('q')); const ok = Engine.start(document.getElementById('v'), { City, Sim, Blocks: window.Blocks, loop: Qs.get('loop') === '1', workers: Qs.get('workers') !== '0' }); if (Qs.get('q')) Engine.quality(Qs.get('q')); return ok; })();
+// runs frames by hand until everything wanted has arrived
+let T0 = 1000; window.settle = async (max = 400, dt = .05) => { let n = 0; for (; n < max; n++) { T0 += dt * 1000; Engine.frame(T0, dt, { clock: window.CK === undefined ? 14400 * .2 : window.CK }); if (n > 6 && !Engine.wait()) break; await new Promise(r => setTimeout(r, 4)); } for (let k = 0; k < 12; k++) { T0 += dt * 1000; Engine.frame(T0, dt, { clock: window.CK === undefined ? 14400 * .2 : window.CK }); } return n; };
+</script></body></html>

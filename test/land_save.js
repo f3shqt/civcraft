@@ -1,0 +1,1 @@
+const Sim=require('../src/rules/sim.js'),fs=require('fs');const [,,seed,...ys]=process.argv;Sim.create(+seed);let m=0;for(const y of ys){for(;m<12*y;m++)Sim.step();fs.writeFileSync(`out/land/s${seed}_${y}.json`,Sim.save());const S=Sim.S();console.log(y,S.tl.map(t=>t.x+','+t.y+':'+t.pop).join(' '))}

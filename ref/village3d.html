@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>House design test</title>
+<meta name="claude:search" content="A 3D block village where every family designs its own house. You play 120 years forward, orbit and zoom the village, pick a landscape, and tap a house to read each decision behind its shape. It looks like a miniature voxel town and is a test of rule-based building for a block-game civilisation mod.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2733);--ink:light-dark(#0f2630,#e9f3f2);--dim:light-dark(#4d666f,#9db8bf);--line:light-dark(#d7e2e4,#234552);--soft:light-dark(#edf3f4,#163845);--hot:light-dark(#c9392f,#ff8073)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:#b9dcea;color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:1px}[hidden]{display:none!important}
+#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.box{background:var(--bg);border-radius:12px;box-shadow:0 2px 0 #0004}
+#top{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none}#top>*{pointer-events:auto}
+#date{padding:7px 14px 8px;font:16px/1.3 "Alegreya Sans",system-ui,sans-serif}#date b{font:800 25px/1 Alegreya,Georgia,serif;display:block}#date span{font-size:14px;color:var(--dim)}
+#top select,#top button{padding:0 13px;font-weight:700;font-size:15px}#top select option{background:var(--bg)}
+#foot{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 12px 6px 6px;display:flex;align-items:center;gap:10px}#foot button{background:var(--ink);color:var(--bg);border-radius:9px;padding:0 16px;font-weight:700;min-width:82px}#foot input{flex:1;height:44px;accent-color:var(--hot)}
+#news{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;max-width:min(92vw,520px);width:max-content;text-align:center;font-weight:500;pointer-events:none}
+#card{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:44%;overflow:auto;padding:16px;overscroll-behavior:contain}#card h2{font-size:25px}#card p{margin:4px 0 8px;color:var(--dim)}.hd{display:flex;justify-content:space-between;gap:10px}.hd button{background:var(--soft);border-radius:10px;padding:0 15px;font-weight:700}
+.w{display:grid;grid-template-columns:40px 1fr;gap:10px;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line);min-height:0}.w i{font:800 17px/1.35 Alegreya,serif;color:var(--hot);text-align:right}.w.later{opacity:.42}
+@media(min-width:860px){#card{left:auto;top:12px;bottom:80px;width:360px;max-height:none}#top{right:390px}}
+</style></head><body>
+<canvas id="v" aria-label="A village in blocks. Drag to move, use two fingers or right-drag to turn, pinch or scroll to zoom, tap a house."></canvas>
+<div id="top"><h1 id="date" class="box"><b>Year 0</b><span></span></h1><div class="box"><select id="land" aria-label="Landscape"></select></div><div class="box"><button id="again">New village</button></div><div class="box"><button id="turn">Turn</button></div></div>
+<div id="news" role="status" hidden></div>
+<div id="card" class="box" hidden></div>
+<div id="foot" class="box"><button id="play">Play</button><input id="yr" type="range" min="0" max="120" value="0" aria-label="Year"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="design.js"></script>
+<script src="view.js"></script>
+</body></html>

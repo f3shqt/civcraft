@@ -1,0 +1,12 @@
+# the untouched game, to prove the rig itself
+shot title
+world new minecraft:flat 7
+status
+settle 40
+above 8 8 12 45 35
+settle 40
+shot flat
+key E
+shot inventory
+close
+status
